@@ -3,11 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Super Quiz</title>
+    <title>Super Quiz z CS2</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
     <script>
         $(function(){
+            
+            // treść pytań jest z AI
+            const pytania = [
+                {
+                    "pytanie": "Jaka broń jest znana jako popularny karabin snajperski w CS2?",
+                    "odpowiedzi": ["AK-47", "AWP", "M4A1-S", "Galil AR"],
+                    "poprawna_indeks": 1
+                }, 
+                {
+                    "pytanie": "Ilu graczy z jednej drużyny bierze udział w standardowym meczu turniejowym?",
+                    "odpowiedzi": ["4", "6", "5", "8"],
+                    "poprawna_indeks": 2
+                },
+                {
+                    "pytanie": "Jak nazywa się bomba podkładana przez terrorystów?",
+                    "odpowiedzi": ["C4", "TNT", "HE", "B52"],
+                    "poprawna_indeks": 0
+                },
+                {
+                    "pytanie": "Która z poniższych map jest klasyczną mapą w CS2?",
+                    "odpowiedzi": ["Nuke", "Shipment", "Dustville", "Terminal"],
+                    "poprawna_indeks": 0
+                },
+                {
+                    "pytanie": "Jak nazywa się broń wyposażona w tłumik, używana przez antyterrorystów?",
+                    "odpowiedzi": ["AK-47", "SG 553", "M4A1-S", "FAMAS"],
+                    "poprawna_indeks": 2
+                },
+                {
+                    "pytanie": "Ile rund musi wygrać drużyna, aby wygrać standardową połowę meczu MR12?",
+                    "odpowiedzi": ["10", "13", "15", "12"],
+                    "poprawna_indeks": 1
+                },
+                {
+                    "pytanie": "Która broń jest pistoletem startowym terrorystów?",
+                    "odpowiedzi": ["USP-S", "P2000", "Glock-18", "Five-SeveN"],
+                    "poprawna_indeks": 2
+                },
+                {
+                    "pytanie": "Co oznacza skrót AWP w społeczności CS?",
+                    "odpowiedzi": ["Arctic Warfare Police", "Advanced Weapon Power", "Automatic Weapon Pistol", "Anti Wall Penetration"],
+                    "poprawna_indeks": 0
+                },
+                {
+                    "pytanie": "Na której mapie znajduje się charakterystyczny punkt o nazwie Banana?",
+                    "odpowiedzi": ["Mirage", "Inferno", "Overpass", "Ancient"],
+                    "poprawna_indeks": 1
+                },
+                {
+                    "pytanie": "Jak nazywa się granat powodujący wybuch i obrażenia?",
+                    "odpowiedzi": ["Smoke", "Flashbang", "Molotov", "HE Grenade"],
+                    "poprawna_indeks": 3
+                },
+                {
+                    "pytanie": "Która broń jest popularnym karabinem terrorystów?",
+                    "odpowiedzi": ["AK-47", "M4A4", "FAMAS", "AUG"],
+                    "poprawna_indeks": 0
+                },
+                {
+                    "pytanie": "Co robi granat dymny?",
+                    "odpowiedzi": ["Podpala obszar", "Tworzy zasłonę dymną", "Oślepia przeciwników", "Zadaje obrażenia wybuchowe"],
+                    "poprawna_indeks": 1
+                },
+                {
+                    "pytanie": "Jak nazywa się system rankingowy dostępny w trybie Premier?",
+                    "odpowiedzi": ["Faceit Level", "ELO Stars", "CS Rating", "Skill Points"],
+                    "poprawna_indeks": 2
+                },
+                {
+                    "pytanie": "Która broń jest znana z bardzo wysokiej szybkostrzelności?",
+                    "odpowiedzi": ["Negev", "AWP", "SSG 08", "Desert Eagle"],
+                    "poprawna_indeks": 0
+                },
+                {
+                    "pytanie": "Co dzieje się po rozbrojeniu bomby przez antyterrorystów?",
+                    "odpowiedzi": ["Runda trwa dalej", "Terroryści wygrywają", "Antyterroryści wygrywają rundę", "Mecz zostaje zakończony"],
+                    "poprawna_indeks": 2
+                },
+                {
+                    "pytanie": "Która z tych map ma charakterystyczny środkowy obszar nazywany Mid?",
+                    "odpowiedzi": ["Mirage", "Office", "Italy", "Agency"],
+                    "poprawna_indeks": 0
+                },
+                {
+                    "pytanie": "Jak nazywa się granat, który oślepia przeciwników?",
+                    "odpowiedzi": ["Smoke", "Flashbang", "Decoy", "Molotov"],
+                    "poprawna_indeks": 1
+                },
+                {
+                    "pytanie": "Co oznacza skrót eco w CS2?",
+                    "odpowiedzi": ["Pełny zakup wyposażenia", "Celowe oszczędzanie pieniędzy", "Zmiana drużyny", "Rozbrojenie bomby"],
+                    "poprawna_indeks": 1
+                },
+                {
+                    "pytanie": "Która z tych broni jest pistoletem o dużych obrażeniach?",
+                    "odpowiedzi": ["Glock-18", "P250", "Desert Eagle", "CZ75-Auto"],
+                    "poprawna_indeks": 2
+                },
+                {
+                    "pytanie": "Jaki jest główny cel terrorystów w trybie rozbrajania bomby?",
+                    "odpowiedzi": ["Obronić bombsite", "Podłożyć bombę lub wyeliminować przeciwników", "Rozbroić własną bombę", "Zdobyć jak najwięcej punktów"],
+                    "poprawna_indeks": 1
+                }
+            ];
 
         });
     </script>
