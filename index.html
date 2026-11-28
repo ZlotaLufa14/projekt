@@ -10,7 +10,7 @@
         $(function(){
             
             // treść pytań jest z AI
-            const pytania = [
+            const PYTANIA = [
                 {
                     "pytanie": "Jaka broń jest znana jako popularny karabin snajperski w CS2?",
                     "odpowiedzi": ["AK-47", "AWP", "M4A1-S", "Galil AR"],
@@ -113,54 +113,116 @@
                 }
             ];
 
+            const WYLOSOWANE_PYTANIA = [];
+
+            for (let i = 0; i < 10; i++) {
+                let losowyNumer = Math.floor(Math.random() * PYTANIA.length);
+                let pytanie = PYTANIA[losowyNumer];
+
+                if (!WYLOSOWANE_PYTANIA.includes(pytanie)) {
+                    WYLOSOWANE_PYTANIA[i] = pytanie;
+                } else {
+                    i--;
+                }
+            }
+
+            let aktualnePytanie = 0;
+
+            $("#rozpocznijQuiz").click(function() {
+                $("#ekranStartowy").addClass("d-none");
+                $("#ekranQuizu").removeClass("d-none");
+                pokazPytanie();
+            });
+
+            function pokazPytanie() {
+                $("#numerPytania").text((aktualnePytanie + 1) + " / 10");
+
+                let pytanie = WYLOSOWANE_PYTANIA[aktualnePytanie];
+
+                $("#polePytanie").text(pytanie.pytanie);
+
+                $("#odpA").text(pytanie.odpowiedzi[0]);
+                $("#odpB").text(pytanie.odpowiedzi[1]);
+                $("#odpC").text(pytanie.odpowiedzi[2]);
+                $("#odpD").text(pytanie.odpowiedzi[3]);
+
+            }
+
+            $("#odpA, #odpB, #odpC, #odpD").click(function() {
+
+                aktualnePytanie++;
+
+                if (aktualnePytanie < 10) {
+                    pokazPytanie();
+                } else {
+                    $("#ekranQuizu").addClass("d-none");
+                    alert("koniec");
+                }
+
+            });
         });
     </script>
 </head>
 <body>
-    <div class="container text-center mt-4">
+    <div class="container text-center mt-5">
 
-        <div class="row mb-3">
-            <div class="col">
-                <h5>Pytanie: <span id="numerPytania">0 / 10</span></h5>
+        <div id="ekranStartowy">
+            <h2 class="mb-4">Super Quiz z CS2</h2>
+
+            <div class="row mb-3">
+                <div class="col-sm-12">
+                    <input type="text" id="imieGracza" class="form-control text-center" placeholder="Wpisz swoje imię">
+                </div>
             </div>
 
-            <div class="col">
-                <h5>Wynik: <span id="wynik">0</span> pkt</h5>
-            </div>
+            <button id="rozpocznijQuiz" class="btn btn-success px-5 py-2">Rozpocznij quiz</button>
+
         </div>
 
-        <div id="quiz">
-
-
-            <div id="pasekPostepu" class="progress mb-3" role="progressbar" aria-label="Pasek Czasu" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar bg-success" style="width: 100%"></div>
-            </div>
-
-            <p class="mb-3">Pozostały czas: <span id="licznikCzasu">15</span> sekund</p>
+        <div id="ekranQuizu" class="container text-center mt-4 d-none">
 
             <div class="row mb-3">
                 <div class="col">
-                    <div class="border rounded p-4">
-                        <h3 id="polePytanie">Pytanie</h3>
-                    </div>
+                    <h5>Pytanie: <span id="numerPytania">0 / 10</span></h5>
+                </div>
+
+                <div class="col">
+                    <h5>Wynik: <span id="wynik">0</span> pkt</h5>
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col-sm-6 p-2">
-                    <button id="odpA" class="btn btn-primary w-100">Odpowiedź A</button>
+            <div id="quiz">
+
+                <div id="pasekPostepu" class="progress mb-3" role="progressbar" aria-label="Pasek Czasu" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar bg-success" style="width: 100%"></div>
                 </div>
 
-                <div class="col-sm-6 p-2">
-                    <button id="odpB" class="btn btn-success w-100">Odpowiedź B</button>
+                <p class="mb-3">Pozostały czas: <span id="licznikCzasu">15</span> sekund</p>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <div class="border rounded p-4">
+                            <h3 id="polePytanie">Pytanie</h3>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="col-sm-6 p-2">
-                    <button id="odpC" class="btn btn-danger w-100">Odpowiedź C</button>
-                </div>
+                <div class="row">
+                    <div class="col-sm-6 p-2">
+                        <button id="odpA" class="btn btn-primary w-100">Odpowiedź A</button>
+                    </div>
 
-                <div class="col-sm-6 p-2">
-                    <button id="odpD" class="btn btn-warning w-100">Odpowiedź D</button>
+                    <div class="col-sm-6 p-2">
+                        <button id="odpB" class="btn btn-success w-100">Odpowiedź B</button>
+                    </div>
+
+                    <div class="col-sm-6 p-2">
+                        <button id="odpC" class="btn btn-danger w-100">Odpowiedź C</button>
+                    </div>
+
+                    <div class="col-sm-6 p-2">
+                        <button id="odpD" class="btn btn-warning w-100">Odpowiedź D</button>
+                    </div>
                 </div>
             </div>
         </div>
