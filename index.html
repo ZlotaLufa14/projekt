@@ -154,8 +154,8 @@
                     odpowiedzi[i] = odpowiedzi[losowyNumer];
                     odpowiedzi[losowyNumer] = pomocnicza;
 
-                    if(poprawna == i) {
-                        poprawna = losowyNumer;
+                    if(poprawna == i) { 
+                        poprawna = losowyNumer; 
                     } else if(poprawna == losowyNumer) {
                         poprawna = i;
                     }
@@ -200,7 +200,10 @@
                     pokazPytanie();
                 } else {
                     $("#ekranQuizu").addClass("d-none");
-                    alert("koniec");
+                    $("#ekranKoncowy").removeClass("d-none");
+
+                    $("#wynikKoncowy").text(wynik);
+                    $("#poprawneOdpowiedzi").text(wynik);
                 }
 
             });
@@ -252,23 +255,39 @@
 
                 <div class="row">
                     <div class="col-sm-6 p-2">
-                        <button id="odpA" data-poprawna="false" class="btn btn-secondary w-100">Odpowiedź A</button>
+                        <button id="odpA" class="btn btn-secondary w-100">Odpowiedź A</button>
                     </div>
 
                     <div class="col-sm-6 p-2">
-                        <button id="odpB" data-poprawna="false" class="btn btn-secondary w-100">Odpowiedź B</button>
+                        <button id="odpB" class="btn btn-secondary w-100">Odpowiedź B</button>
                     </div>
 
                     <div class="col-sm-6 p-2">
-                        <button id="odpC" data-poprawna="false" class="btn btn-secondary w-100">Odpowiedź C</button>
+                        <button id="odpC" class="btn btn-secondary w-100">Odpowiedź C</button>
                     </div>
 
                     <div class="col-sm-6 p-2">
-                        <button id="odpD" data-poprawna="false" class="btn btn-secondary w-100">Odpowiedź D</button>
+                        <button id="odpD" class="btn btn-secondary w-100">Odpowiedź D</button>
                     </div>
                 </div>
             </div>
         </div>
+
+        <div id="ekranKoncowy" class="d-none mt-5">
+            <h2 class="mb-3">Koniec quizu!</h2>
+            
+            <h4>Twój wynik:</h4>
+            <h1 id="wynikKoncowy" class="text-success mb-3">0</h1>
+            <h5> Poprawne odpowiedzi: <span id="poprawneOdpowiedzi">0</span>/10 </h5>
+
+            <hr>
+
+            <h4 class="mb-3">Błędne odpowiedzi:</h4>
+            <div id="listaBledow" class="text-start">
+
+            </div>
+        </div>
+
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
