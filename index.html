@@ -187,6 +187,14 @@
                 }
             }
 
+            function pokazWynik() {
+                $("#ekranQuizu").addClass("d-none");
+                $("#ekranKoncowy").removeClass("d-none");
+
+                $("#wynikKoncowy").text(wynik);
+                $("#poprawneOdpowiedzi").text(wynik);
+            }
+
             $("#odpA, #odpB, #odpC, #odpD").click(function() {
 
                 if($(this).data("poprawna") == true) {
@@ -199,11 +207,7 @@
                 if(aktualnePytanie < 10) {
                     pokazPytanie();
                 } else {
-                    $("#ekranQuizu").addClass("d-none");
-                    $("#ekranKoncowy").removeClass("d-none");
-
-                    $("#wynikKoncowy").text(wynik);
-                    $("#poprawneOdpowiedzi").text(wynik);
+                    pokazWynik();
                 }
 
             });
@@ -275,7 +279,7 @@
 
         <div id="ekranKoncowy" class="d-none mt-5">
             <h2 class="mb-3">Koniec quizu!</h2>
-            
+
             <h4>Twój wynik:</h4>
             <h1 id="wynikKoncowy" class="text-success mb-3">0</h1>
             <h5> Poprawne odpowiedzi: <span id="poprawneOdpowiedzi">0</span>/10 </h5>
