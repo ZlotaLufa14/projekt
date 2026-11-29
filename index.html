@@ -119,7 +119,7 @@
                 let losowyNumer = Math.floor(Math.random() * PYTANIA.length);
                 let pytanie = PYTANIA[losowyNumer];
 
-                if (!WYLOSOWANE_PYTANIA.includes(pytanie)) {
+                if(!WYLOSOWANE_PYTANIA.includes(pytanie)) {
                     WYLOSOWANE_PYTANIA[i] = pytanie;
                 } else {
                     i--;
@@ -127,6 +127,7 @@
             }
 
             let aktualnePytanie = 0;
+            let wynik = 0;
 
             $("#rozpocznijQuiz").click(function() {
                 $("#ekranStartowy").addClass("d-none");
@@ -144,12 +145,20 @@
                     odpowiedzi[i] = pytanie.odpowiedzi[i];
                 }
 
+                let poprawna = pytanie.poprawna_indeks;
+
                 for (let i = 0; i < 4; i++) {
                     let losowyNumer = Math.floor(Math.random() * 4);
                     let pomocnicza = odpowiedzi[i];
 
                     odpowiedzi[i] = odpowiedzi[losowyNumer];
                     odpowiedzi[losowyNumer] = pomocnicza;
+
+                    if(poprawna == i) {
+                        poprawna = losowyNumer;
+                    } else if(poprawna == losowyNumer) {
+                        poprawna = i;
+                    }
                 }
 
                 $("#polePytanie").text(pytanie.pytanie);
@@ -158,13 +167,36 @@
                 $("#odpB").text(odpowiedzi[1]);
                 $("#odpC").text(odpowiedzi[2]);
                 $("#odpD").text(odpowiedzi[3]);
+
+                $("#odpA").data("poprawna", false);
+                $("#odpB").data("poprawna", false);
+                $("#odpC").data("poprawna", false);
+                $("#odpD").data("poprawna", false);
+
+                if(poprawna == 0) {
+                    $("#odpA").data("poprawna", true);
+                }
+                if(poprawna == 1) {
+                    $("#odpB").data("poprawna", true);
+                }
+                if(poprawna == 2) {
+                    $("#odpC").data("poprawna", true);
+                }
+                if(poprawna == 3) {
+                    $("#odpD").data("poprawna", true);
+                }
             }
 
             $("#odpA, #odpB, #odpC, #odpD").click(function() {
 
+                if($(this).data("poprawna") == true) {
+                    wynik++;
+                    $("#wynik").text(wynik);
+                }
+
                 aktualnePytanie++;
 
-                if (aktualnePytanie < 10) {
+                if(aktualnePytanie < 10) {
                     pokazPytanie();
                 } else {
                     $("#ekranQuizu").addClass("d-none");
@@ -220,19 +252,19 @@
 
                 <div class="row">
                     <div class="col-sm-6 p-2">
-                        <button id="odpA" class="btn btn-primary w-100">Odpowiedź A</button>
+                        <button id="odpA" data-poprawna="false" class="btn btn-secondary w-100">Odpowiedź A</button>
                     </div>
 
                     <div class="col-sm-6 p-2">
-                        <button id="odpB" class="btn btn-success w-100">Odpowiedź B</button>
+                        <button id="odpB" data-poprawna="false" class="btn btn-secondary w-100">Odpowiedź B</button>
                     </div>
 
                     <div class="col-sm-6 p-2">
-                        <button id="odpC" class="btn btn-danger w-100">Odpowiedź C</button>
+                        <button id="odpC" data-poprawna="false" class="btn btn-secondary w-100">Odpowiedź C</button>
                     </div>
 
                     <div class="col-sm-6 p-2">
-                        <button id="odpD" class="btn btn-warning w-100">Odpowiedź D</button>
+                        <button id="odpD" data-poprawna="false" class="btn btn-secondary w-100">Odpowiedź D</button>
                     </div>
                 </div>
             </div>
