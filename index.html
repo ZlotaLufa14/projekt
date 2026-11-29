@@ -138,14 +138,26 @@
                 $("#numerPytania").text((aktualnePytanie + 1) + " / 10");
 
                 let pytanie = WYLOSOWANE_PYTANIA[aktualnePytanie];
+                let odpowiedzi = [];
+
+                for (let i = 0; i < 4; i++) {
+                    odpowiedzi[i] = pytanie.odpowiedzi[i];
+                }
+
+                for (let i = 0; i < 4; i++) {
+                    let losowyNumer = Math.floor(Math.random() * 4);
+                    let pomocnicza = odpowiedzi[i];
+
+                    odpowiedzi[i] = odpowiedzi[losowyNumer];
+                    odpowiedzi[losowyNumer] = pomocnicza;
+                }
 
                 $("#polePytanie").text(pytanie.pytanie);
-
-                $("#odpA").text(pytanie.odpowiedzi[0]);
-                $("#odpB").text(pytanie.odpowiedzi[1]);
-                $("#odpC").text(pytanie.odpowiedzi[2]);
-                $("#odpD").text(pytanie.odpowiedzi[3]);
-
+                
+                $("#odpA").text(odpowiedzi[0]);
+                $("#odpB").text(odpowiedzi[1]);
+                $("#odpC").text(odpowiedzi[2]);
+                $("#odpD").text(odpowiedzi[3]);
             }
 
             $("#odpA, #odpB, #odpC, #odpD").click(function() {
