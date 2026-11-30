@@ -139,6 +139,10 @@
             });
 
             function pokazPytanie() {
+                $("#odpA, #odpB, #odpC, #odpD").prop("disabled", false)
+                $("#odpA, #odpB, #odpC, #odpD").addClass("btn-secondary");
+                $("#odpA, #odpB, #odpC, #odpD").removeClass("btn-success btn-danger")
+                
                 $("#numerPytania").text((aktualnePytanie + 1) + " / 10");
 
                 let pytanie = WYLOSOWANE_PYTANIA[aktualnePytanie];
@@ -203,7 +207,17 @@
 
                     if(czas == 0) {
                         clearInterval(licznik);
-                        nastepnePytanie();
+                        $("#odpA, #odpB, #odpC, #odpD").prop("disabled", true);
+
+                        $("#odpA, #odpB, #odpC, #odpD").each(function() {
+                            if($(this).data("poprawna") == true) {
+                                $(this).removeClass("btn-secondary").addClass("btn-success");
+                            }
+                        });
+
+                        setTimeout(function() {
+                            nastepnePytanie();
+                        }, 2000);
                     }
                 }, 1000);
             }
@@ -228,15 +242,28 @@
 
             $("#odpA, #odpB, #odpC, #odpD").click(function() {
                 clearInterval(licznik);
+                $("#odpA, #odpB, #odpC, #odpD").prop("disabled", true);
 
                 if($(this).data("poprawna") == true) {
                     wynik = wynik + 10 + czas;
                     poprawneOdpowiedzi++;
 
                     $("#wynik").text(wynik);
-                }
+                }  
 
-                nastepnePytanie();
+                $("#odpA, #odpB, #odpC, #odpD").each(function() {
+                    if($(this).data("poprawna") == true) {
+                        $(this).removeClass("btn-secondary").addClass("btn-success");
+                    }
+                });
+
+                if($(this).data("poprawna") == false) {
+                    $(this).removeClass("btn-secondary").addClass("btn-danger");
+                }
+                
+                setTimeout(function() {
+                    nastepnePytanie();
+                }, 2000);
             });
         });
     </script>
