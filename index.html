@@ -128,6 +128,7 @@
 
             let aktualnePytanie = 0;
             let wynik = 0;
+            let poprawneOdpowiedzi = 0;
             let czas = 15;
             let licznik;
 
@@ -222,14 +223,16 @@
                 $("#ekranKoncowy").removeClass("d-none");
 
                 $("#wynikKoncowy").text(wynik);
-                $("#poprawneOdpowiedzi").text(wynik);
+                $("#poprawneOdpowiedzi").text(poprawneOdpowiedzi);
             }
 
             $("#odpA, #odpB, #odpC, #odpD").click(function() {
                 clearInterval(licznik);
 
                 if($(this).data("poprawna") == true) {
-                    wynik++;
+                    wynik = wynik + 10 + czas;
+                    poprawneOdpowiedzi++;
+
                     $("#wynik").text(wynik);
                 }
 
