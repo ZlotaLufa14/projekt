@@ -115,16 +115,20 @@
 
             const WYLOSOWANE_PYTANIA = [];
 
-            for (let i = 0; i < 10; i++) {
-                let losowyNumer = Math.floor(Math.random() * PYTANIA.length);
-                let pytanie = PYTANIA[losowyNumer];
+            function losujPytania() {
+                for (let i = 0; i < 10; i++) {
+                    let losowyNumer = Math.floor(Math.random() * PYTANIA.length);
+                    let pytanie = PYTANIA[losowyNumer];
 
-                if(!WYLOSOWANE_PYTANIA.includes(pytanie)) {
-                    WYLOSOWANE_PYTANIA[i] = pytanie;
-                } else {
-                    i--;
+                    if(!WYLOSOWANE_PYTANIA.includes(pytanie)) {
+                        WYLOSOWANE_PYTANIA[i] = pytanie;
+                    } else {
+                        i--;
+                    }
                 }
             }
+
+            losujPytania();
 
             let aktualnePytanie = 0;
             let wynik = 0;
