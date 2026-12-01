@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,7 +37,7 @@
                     "poprawna_indeks": 2
                 },
                 {
-                    "pytanie": "Ile rund musi wygrać drużyna, aby wygrać standardową połowę meczu MR12?",
+                    "pytanie": "Do ilu wygranych rund gra się standardowy mecz MR12?",
                     "odpowiedzi": ["10", "13", "15", "12"],
                     "poprawna_indeks": 1
                 },
@@ -132,13 +132,37 @@
             let czas = 15;
             let licznik;
             let bledneOdpowiedzi = [];
+            let nazwaGracza = "";
+            let ranking = [];
+
+            let zapisanyRanking = localStorage.getItem("ranking");
+
+            if (zapisanyRanking != null) {
+                ranking = JSON.parse(zapisanyRanking);
+            }
 
 
             $("#rozpocznijQuiz").click(function() {
-                $("#ekranStartowy").addClass("d-none");
-                $("#ekranQuizu").removeClass("d-none");
-                pokazPytanie();
+                let nazwa = $("#nazwaGracza").val().trim();
+
+                if(nazwa == "") {
+                    $("#blad").text("Wpisz nazwę gracza!");
+                } else {
+                    $("#blad").text("");
+                    nazwaGracza = nazwa;
+                    $("#ekranStartowy").addClass("d-none");
+                    $("#ekranQuizu").removeClass("d-none");
+                    pokazPytanie();
+                }
             });
+
+            function pokazRanking() {
+                for (let i = 0; i < ranking.length; i++) {
+                    if(i < 5) {
+                        $("#ranking").append(`<p>${i + 1}. ${ranking[i].nazwa} - ${ranking[i].wynik} pkt</p>`);
+                    }
+                }
+            }
 
             function pokazPytanie() {
                 $("#odpA, #odpB, #odpC, #odpD").prop("disabled", false)
@@ -217,6 +241,20 @@
                             }
                         });
 
+                        let poprawnaOdpowiedz = "";
+
+                        $("#odpA, #odpB, #odpC, #odpD").each(function() {
+                            if($(this).data("poprawna") == true) {
+                                poprawnaOdpowiedz = $(this).text();
+                            }
+                        });
+
+                        bledneOdpowiedzi.push({
+                            pytanie: $("#polePytanie").text(),
+                            odpowiedz: "Brak odpowiedzi",
+                            poprawnaOdpowiedz: poprawnaOdpowiedz
+                        });
+
                         setTimeout(function() {
                             nastepnePytanie();
                         }, 2000);
@@ -235,6 +273,26 @@
             }
 
             function pokazWynik() {
+                ranking.push({
+                    nazwa: nazwaGracza,
+                    wynik: wynik
+                });
+
+                for (let i = 0; i < ranking.length; i++) {
+                    for (let j = 0; j < ranking.length-1; j++) {
+
+                        if(ranking[j].wynik < ranking[j+1].wynik) {
+                            let pomocniczy = ranking[j];
+                            ranking[j] = ranking[j+1];
+                            ranking[j+1] = pomocniczy;
+                        }
+                    }
+                }
+
+                localStorage.setItem("ranking", JSON.stringify(ranking));
+
+                pokazRanking();
+
                 $("#ekranQuizu").addClass("d-none");
                 $("#ekranKoncowy").removeClass("d-none");
 
@@ -291,6 +349,8 @@
                     nastepnePytanie();
                 }, 2000);
             });
+
+            pokazRanking();
         });
     </script>
 </head>
@@ -302,11 +362,18 @@
 
             <div class="row mb-3">
                 <div class="col-sm-12">
-                    <input type="text" id="imieGracza" class="form-control text-center" placeholder="Wpisz swoje imię">
+                    <input type="text" id="nazwaGracza" class="form-control text-center mb-3" placeholder="Wpisz nazwę gracza" maxlength="20">
+                    <p id="blad" class="text-danger"></p>
                 </div>
             </div>
 
             <button id="rozpocznijQuiz" class="btn btn-success px-5 py-2">Rozpocznij quiz</button>
+
+            <hr class="my-3">
+
+            <h3>Ranking TOP 5</h3>
+
+            <div id="ranking"></div>
         </div>
 
         <div id="ekranQuizu" class="container text-center mt-4 d-none">
