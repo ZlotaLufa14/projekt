@@ -354,6 +354,26 @@
                 }, 2000);
             });
 
+            $("#zagrajPonownie").click(function() {
+                $("#ekranKoncowy").addClass("d-none");
+                $("#ekranStartowy").removeClass("d-none");
+
+                aktualnePytanie = 0;
+                wynik = 0;
+                poprawneOdpowiedzi = 0;
+                bledneOdpowiedzi = [];
+
+                $("#wynik").text(0);
+                $("#listaBledow").html("");
+                $("#ranking").html("");
+                $("#nazwaGracza").val("");
+
+                pokazRanking();
+
+                WYLOSOWANE_PYTANIA.length = 0;
+                losujPytania();
+            });
+
             pokazRanking();
         });
     </script>
@@ -435,12 +455,15 @@
             <h1 id="wynikKoncowy" class="text-success mb-3">0</h1>
             <h5> Poprawne odpowiedzi: <span id="poprawneOdpowiedzi">0</span>/10 </h5>
 
+            <button id="zagrajPonownie" class="btn btn-success px-5 py-2 mt-3">Zagraj ponownie</button>
+
             <hr>
 
             <h4 class="mb-3">Błędne odpowiedzi:</h4>
             <div id="listaBledow" class="text-start">
 
             </div>
+
         </div>
 
     </div>
