@@ -131,6 +131,8 @@
             let poprawneOdpowiedzi = 0;
             let czas = 15;
             let licznik;
+            let bledneOdpowiedzi = [];
+
 
             $("#rozpocznijQuiz").click(function() {
                 $("#ekranStartowy").addClass("d-none");
@@ -238,6 +240,16 @@
 
                 $("#wynikKoncowy").text(wynik);
                 $("#poprawneOdpowiedzi").text(poprawneOdpowiedzi);
+                
+                for (let i = 0; i < bledneOdpowiedzi.length; i++) {
+                    $("#listaBledow").append(`
+                        <div class="border rounded p-4 mb-3">
+                            <h5>${bledneOdpowiedzi[i].pytanie}</h5>
+                            <p class="text-danger mb-1">Twoja odpowiedź: ${bledneOdpowiedzi[i].odpowiedz}</p>
+                            <p class="text-success mb-0">Poprawna odpowiedź: ${bledneOdpowiedzi[i].poprawnaOdpowiedz}</p>
+                        </div>
+                    `);
+                }
             }
 
             $("#odpA, #odpB, #odpC, #odpD").click(function() {
@@ -249,7 +261,21 @@
                     poprawneOdpowiedzi++;
 
                     $("#wynik").text(wynik);
-                }  
+                } else {
+                    let poprawnaOdpowiedz = "";
+
+                    $("#odpA, #odpB, #odpC, #odpD").each(function() {
+                        if($(this).data("poprawna") == true) {
+                            poprawnaOdpowiedz = $(this).text();
+                        }
+                    });
+
+                    bledneOdpowiedzi.push({
+                        pytanie: $("#polePytanie").text(),
+                        odpowiedz: $(this).text(),
+                        poprawnaOdpowiedz: poprawnaOdpowiedz
+                    });
+                }
 
                 $("#odpA, #odpB, #odpC, #odpD").each(function() {
                     if($(this).data("poprawna") == true) {
